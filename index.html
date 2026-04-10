@@ -12,14 +12,14 @@
   --cta-hover: #E65100;
   --success: #2E7D32;
   --badge-akcia: #D32F2F;
-  --badge-novinka: #F57C00;
+  --badge-novinka: #D32F2F;
   --badge-doprava: #4E148C;
-  --text-primary: #1A1A1A;
-  --text-secondary: #5A5A5A;
-  --text-muted: #8A8A8A;
-  --bg: #F4F3F0;
+  --text-primary: #111111;
+  --text-secondary: #333333;
+  --text-muted: #666666;
+  --bg: #F5F4F7;
   --card-bg: #FFFFFF;
-  --border: #E8E6E1;
+  --border: #DDD8E4;
   --chip-zink: #78909C;
   --chip-lak: #37474F;
   --chip-heavy: #1565C0;
@@ -168,7 +168,7 @@ body {
 }
 .stars { display: flex; gap: 1px; }
 .stars svg { width: 12px; height: 12px; }
-.card__rating span { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+.card__rating span { font-size: 11px; color: var(--text-primary); font-weight: 600; }
 
 /* Name */
 .card__name-row {
@@ -235,13 +235,13 @@ body {
 .price-now {
   font-family: 'Poppins', sans-serif;
   font-weight: 800;
-  font-size: 19px;
-  color: var(--text-primary);
+  font-size: 20px;
+  color: #000000;
   letter-spacing: -0.02em;
 }
 .price-now--sale { color: var(--badge-akcia); }
-.price-unit { font-size: 12px; color: var(--text-muted); }
-.price-vat { font-size: 10px; color: var(--text-muted); margin-bottom: 8px; }
+.price-unit { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+.price-vat { font-size: 10px; color: var(--text-secondary); margin-bottom: 8px; }
 
 /* Cart */
 .card__cart {
@@ -253,7 +253,7 @@ body {
 .qty {
   display: flex;
   align-items: center;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--brand);
   border-radius: var(--radius-sm);
   overflow: hidden;
   height: 34px;
@@ -263,23 +263,24 @@ body {
   width: 28px;
   height: 100%;
   border: none;
-  background: #F8F7F5;
+  background: #F3EFF8;
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--brand);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.qty button:hover { background: #EDEBE7; }
+.qty button:hover { background: #E8E0F0; }
 .qty div {
   width: 30px;
   text-align: center;
   font-size: 13px;
-  font-weight: 600;
-  border-left: 1.5px solid var(--border);
-  border-right: 1.5px solid var(--border);
+  font-weight: 700;
+  color: var(--text-primary);
+  border-left: 1.5px solid var(--brand);
+  border-right: 1.5px solid var(--brand);
   height: 100%;
   display: flex;
   align-items: center;
@@ -324,23 +325,34 @@ body {
 .ship--muted { color: var(--text-muted); }
 
 /* Specs */
+.card__specs-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+  margin-top: auto;
+  padding-top: 8px;
+}
 .card__specs {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  margin-top: auto;
+  gap: 4px;
 }
 .spec {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: var(--text-secondary);
-  font-weight: 500;
+  color: var(--text-primary);
+  font-weight: 600;
+  background: #F0ECF5;
+  padding: 3px 8px;
+  border-radius: 4px;
 }
-.spec svg { width: 12px; height: 12px; flex-shrink: 0; color: var(--text-muted); }
+.spec svg { width: 12px; height: 12px; flex-shrink: 0; color: var(--brand); }
 
 /* Section dividers */
 .section-label {
@@ -416,7 +428,7 @@ body {
         <div class="price-vat">553 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
       </div>
     </div>
 
@@ -435,7 +447,7 @@ body {
         <div class="price-vat">802 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
       </div>
     </div>
 
@@ -456,7 +468,7 @@ body {
         <div class="price-vat">1 206 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>600 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Oceľ</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>600 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Oceľ</div></div>
       </div>
     </div>
 
@@ -477,7 +489,7 @@ body {
         <div class="price-vat">1 776 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship">🚚 Zdarma</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>2000 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Celokov</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>2000 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Celokov</div></div>
       </div>
     </div>
 
@@ -495,7 +507,7 @@ body {
         <div class="price-vat">3 883 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship">🚚 Zdarma</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>1200 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Celokov</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>1200 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Celokov</div></div>
       </div>
     </div>
 
@@ -516,7 +528,7 @@ body {
         <div class="price-vat">925 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>150 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>Plast</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>150 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>Plast</div></div>
       </div>
     </div>
 
@@ -534,7 +546,7 @@ body {
         <div class="price-vat">1 255 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>3 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>120 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="14" r="4"/><path d="M10 2v8"/></svg>Kolieska</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>3 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>120 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="14" r="4"/><path d="M10 2v8"/></svg>Kolieska</div></div>
       </div>
     </div>
 
@@ -554,7 +566,7 @@ body {
         <div class="price-vat">925 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem 5 ks</span><span class="sep">·</span><span class="ship--muted">🚚 od 119 Kč</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>200 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5z"/></svg>Drevo</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>200 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5z"/></svg>Drevo</div></div>
       </div>
     </div>
 
@@ -572,7 +584,7 @@ body {
         <div class="price-vat">1 235 Kč bez DPH</div>
         <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
         <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
-        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
+        <div class="card__specs-label">Vlastnosti:</div><div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
       </div>
     </div>
 

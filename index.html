@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamutex — Všetky produktové rady</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #4E148C;
+  --cta: #F57C00;
+  --cta-hover: #E65100;
+  --success: #2E7D32;
+  --badge-akcia: #D32F2F;
+  --badge-novinka: #F57C00;
+  --badge-doprava: #4E148C;
+  --text-primary: #1A1A1A;
+  --text-secondary: #5A5A5A;
+  --text-muted: #8A8A8A;
+  --bg: #F4F3F0;
+  --card-bg: #FFFFFF;
+  --border: #E8E6E1;
+  --chip-zink: #78909C;
+  --chip-lak: #37474F;
+  --chip-heavy: #1565C0;
+  --chip-steel: #455A64;
+  --chip-lite: #43A047;
+  --chip-vario: #6A1B9A;
+  --chip-wood: #795548;
+  --chip-corner: #E65100;
+  --chip-wine: #880E4F;
+  --chip-tyre: #37474F;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 8px;
+  --radius-sm: 5px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--border);
+}
+.header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--brand);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.header p { font-size: 13px; color: var(--text-muted); }
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+/* Image */
+.card__img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.card__img svg { width: 60%; height: 60%; opacity: 0.7; }
+
+/* Badges */
+.card__badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 2;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+.badge--akcia { background: var(--badge-akcia); }
+.badge--novinka { background: var(--badge-novinka); }
+.badge--doprava { background: var(--badge-doprava); }
+.badge--overena { background: var(--success); font-size: 9px; }
+.badge--best { background: #FF8F00; }
+
+.card__discount {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 42px;
+  height: 42px;
+  background: var(--badge-akcia);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(211, 47, 47, 0.3);
+}
+
+/* Body */
+.card__body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Rating */
+.card__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.stars { display: flex; gap: 1px; }
+.stars svg { width: 12px; height: 12px; }
+.card__rating span { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+/* Name */
+.card__name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  flex-wrap: wrap;
+}
+.card__brand {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.chip {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.chip--zink { background: var(--chip-zink); }
+.chip--lak { background: var(--chip-lak); }
+.chip--heavy { background: var(--chip-heavy); }
+.chip--steel { background: var(--chip-steel); }
+.chip--lite { background: var(--chip-lite); }
+.chip--vario { background: var(--chip-vario); }
+.chip--wood { background: var(--chip-wood); }
+.chip--corner { background: var(--chip-corner); }
+.chip--wine { background: var(--chip-wine); }
+.chip--tyre { background: var(--chip-tyre); }
+.chip--heavypro { background: #0D47A1; }
+
+/* Dimensions */
+.card__dims {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+/* Price */
+.card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+.price-old {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.price-now {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+.price-now--sale { color: var(--badge-akcia); }
+.price-unit { font-size: 12px; color: var(--text-muted); }
+.price-vat { font-size: 10px; color: var(--text-muted); margin-bottom: 8px; }
+
+/* Cart */
+.card__cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  height: 34px;
+  flex-shrink: 0;
+}
+.qty button {
+  width: 28px;
+  height: 100%;
+  border: none;
+  background: #F8F7F5;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qty button:hover { background: #EDEBE7; }
+.qty div {
+  width: 30px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  border-left: 1.5px solid var(--border);
+  border-right: 1.5px solid var(--border);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn {
+  flex: 1;
+  height: 34px;
+  background: var(--cta);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.btn:hover { background: var(--cta-hover); }
+.btn svg { width: 14px; height: 14px; }
+
+/* Availability */
+.card__avail {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.stock { color: var(--success); display: flex; align-items: center; gap: 2px; }
+.stock svg { width: 12px; height: 12px; }
+.sep { color: var(--text-muted); margin: 0 1px; }
+.ship { color: var(--brand); font-weight: 600; }
+.ship--muted { color: var(--text-muted); }
+
+/* Specs */
+.card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.spec {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.spec svg { width: 12px; height: 12px; flex-shrink: 0; color: var(--text-muted); }
+
+/* Section dividers */
+.section-label {
+  grid-column: 1 / -1;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 20px 0 4px;
+  border-bottom: 2px solid var(--brand);
+  margin-bottom: -4px;
+}
+.section-label:first-child { padding-top: 0; }
+
+/* Legend */
+.legend {
+  margin-top: 40px;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.legend h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+.lg-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.lg-item .chip { flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="header">
+    <h1>Mamutex — Všetky produktové rady</h1>
+    <p>Kompletný prehľad "Mamu [Rada]" naming konvencie &middot; 10 produktových radov &middot; Apríl 2026</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- ═══ SECTION: MAMU STANDARD ═══ -->
+    <div class="section-label">Mamu Standard — Kovový regál s MDF policami</div>
+
+    <!-- 1: Standard Zink -->
+    <div class="card">
+      <div class="card__img" style="background:#F8F7F5;">
+        <div class="card__badges"><span class="badge badge--overena">Ověřená kvalita</span></div>
+        <svg viewBox="0 0 200 220" fill="none"><rect x="30" y="10" width="4" height="200" rx="1" fill="#A0A0A0"/><rect x="166" y="10" width="4" height="200" rx="1" fill="#A0A0A0"/><rect x="28" y="20" width="144" height="4" rx="1" fill="#B0B0B0"/><rect x="28" y="65" width="144" height="4" rx="1" fill="#B0B0B0"/><rect x="28" y="110" width="144" height="4" rx="1" fill="#B0B0B0"/><rect x="28" y="155" width="144" height="4" rx="1" fill="#B0B0B0"/><rect x="28" y="200" width="144" height="4" rx="1" fill="#B0B0B0"/><rect x="30" y="16" width="140" height="6" rx="1" fill="#C8C8C8" opacity="0.5"/><rect x="30" y="61" width="140" height="6" rx="1" fill="#C8C8C8" opacity="0.5"/><rect x="30" y="106" width="140" height="6" rx="1" fill="#C8C8C8" opacity="0.5"/><rect x="30" y="151" width="140" height="6" rx="1" fill="#C8C8C8" opacity="0.5"/><rect x="30" y="196" width="140" height="6" rx="1" fill="#C8C8C8" opacity="0.5"/><line x1="32" y1="22" x2="168" y2="200" stroke="#D0D0D0" stroke-width="1.5"/><line x1="168" y1="22" x2="32" y2="200" stroke="#D0D0D0" stroke-width="1.5"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>(10)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Standard</span><span class="chip chip--zink">Zink</span></div>
+        <div class="card__dims">1800 × 900 × 400 mm</div>
+        <div class="card__price"><span class="price-now">669 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">553 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
+      </div>
+    </div>
+
+    <!-- 2: Standard Lak -->
+    <div class="card">
+      <div class="card__img" style="background:#F0EEEB;">
+        <div class="card__badges"><span class="badge badge--akcia">Akcia</span></div>
+        <div class="card__discount">−38%</div>
+        <svg viewBox="0 0 200 220" fill="none"><rect x="30" y="10" width="4" height="200" rx="1" fill="#2C2C2C"/><rect x="166" y="10" width="4" height="200" rx="1" fill="#2C2C2C"/><rect x="28" y="20" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="28" y="65" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="28" y="110" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="28" y="155" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="28" y="200" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="30" y="16" width="140" height="6" rx="1" fill="#8B7355" opacity="0.6"/><rect x="30" y="61" width="140" height="6" rx="1" fill="#8B7355" opacity="0.6"/><rect x="30" y="106" width="140" height="6" rx="1" fill="#8B7355" opacity="0.6"/><rect x="30" y="151" width="140" height="6" rx="1" fill="#8B7355" opacity="0.6"/><rect x="30" y="196" width="140" height="6" rx="1" fill="#8B7355" opacity="0.6"/><line x1="32" y1="22" x2="168" y2="200" stroke="#444" stroke-width="1.5"/><line x1="168" y1="22" x2="32" y2="200" stroke="#444" stroke-width="1.5"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#E0E0E0"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>4 z 5 (24)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Standard</span><span class="chip chip--lak">Lak</span></div>
+        <div class="card__dims">1800 × 900 × 400 mm</div>
+        <div class="card__price"><span class="price-old">1 056 Kč</span><span class="price-now price-now--sale">970 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">802 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: MAMU STEEL ═══ -->
+    <div class="section-label">Mamu Steel — Celokovový regál</div>
+
+    <!-- 3: Steel -->
+    <div class="card">
+      <div class="card__img" style="background:#EDECEA;">
+        <div class="card__badges"><span class="badge badge--novinka">Novinka</span></div>
+        <svg viewBox="0 0 200 220" fill="none"><rect x="30" y="10" width="4" height="200" rx="1" fill="#2C2C2C"/><rect x="166" y="10" width="4" height="200" rx="1" fill="#2C2C2C"/><rect x="28" y="20" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="28" y="65" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="28" y="110" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="28" y="200" width="144" height="4" rx="1" fill="#3A3A3A"/><rect x="30" y="16" width="140" height="6" rx="1" fill="#555" opacity="0.4"/><rect x="30" y="61" width="140" height="6" rx="1" fill="#555" opacity="0.4"/><rect x="30" y="106" width="140" height="6" rx="1" fill="#555" opacity="0.4"/><rect x="30" y="196" width="140" height="6" rx="1" fill="#555" opacity="0.4"/><line x1="32" y1="22" x2="168" y2="200" stroke="#444" stroke-width="1.5"/><line x1="168" y1="22" x2="32" y2="200" stroke="#444" stroke-width="1.5"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>(6)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Steel</span><span class="chip chip--steel">Celokov</span></div>
+        <div class="card__dims">1800 × 600 × 400 mm</div>
+        <div class="card__price"><span class="price-now">1 459 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">1 206 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>600 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Oceľ</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: MAMU HEAVY ═══ -->
+    <div class="section-label">Mamu Heavy — Ťažkotonážny regál (do 2000 kg)</div>
+
+    <!-- 4: Heavy (modro-oranžový) -->
+    <div class="card">
+      <div class="card__img" style="background:#EEF0F4;">
+        <div class="card__badges"><span class="badge badge--doprava">Doprava zdarma</span></div>
+        <svg viewBox="0 0 200 220" fill="none"><rect x="25" y="10" width="6" height="200" rx="1" fill="#1565C0"/><rect x="169" y="10" width="6" height="200" rx="1" fill="#1565C0"/><rect x="23" y="18" width="154" height="6" rx="1" fill="#1976D2"/><rect x="23" y="75" width="154" height="6" rx="1" fill="#1976D2"/><rect x="23" y="132" width="154" height="6" rx="1" fill="#1976D2"/><rect x="23" y="200" width="154" height="6" rx="1" fill="#1976D2"/><rect x="27" y="14" width="146" height="8" rx="1" fill="#E65100" opacity="0.7"/><rect x="27" y="71" width="146" height="8" rx="1" fill="#E65100" opacity="0.7"/><rect x="27" y="128" width="146" height="8" rx="1" fill="#E65100" opacity="0.7"/><rect x="27" y="196" width="146" height="8" rx="1" fill="#E65100" opacity="0.7"/><circle cx="28" cy="30" r="2" fill="#90CAF9"/><circle cx="172" cy="30" r="2" fill="#90CAF9"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>5 z 5 (8)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Heavy</span><span class="chip chip--heavy">2000 kg</span></div>
+        <div class="card__dims">1800 × 1200 × 400 mm</div>
+        <div class="card__price"><span class="price-now">2 149 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">1 776 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship">🚚 Zdarma</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>2000 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Celokov</div></div>
+      </div>
+    </div>
+
+    <!-- 5: Heavy Pro (čierny) -->
+    <div class="card">
+      <div class="card__img" style="background:#E8E8E8;">
+        <div class="card__badges"><span class="badge badge--novinka">Novinka</span><span class="badge badge--doprava">Doprava zdarma</span></div>
+        <svg viewBox="0 0 200 220" fill="none"><rect x="25" y="10" width="6" height="200" rx="1" fill="#1A1A1A"/><rect x="169" y="10" width="6" height="200" rx="1" fill="#1A1A1A"/><rect x="23" y="18" width="154" height="6" rx="1" fill="#222"/><rect x="23" y="75" width="154" height="6" rx="1" fill="#222"/><rect x="23" y="132" width="154" height="6" rx="1" fill="#222"/><rect x="23" y="200" width="154" height="6" rx="1" fill="#222"/><rect x="27" y="14" width="146" height="8" rx="1" fill="#333" opacity="0.8"/><rect x="27" y="71" width="146" height="8" rx="1" fill="#333" opacity="0.8"/><rect x="27" y="128" width="146" height="8" rx="1" fill="#333" opacity="0.8"/><rect x="27" y="196" width="146" height="8" rx="1" fill="#333" opacity="0.8"/><circle cx="28" cy="30" r="2" fill="#666"/><circle cx="172" cy="30" r="2" fill="#666"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#E0E0E0"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>4 z 5 (3)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Heavy Pro</span><span class="chip chip--heavypro">1200 kg</span></div>
+        <div class="card__dims">1800 × 1600 × 600 mm</div>
+        <div class="card__price"><span class="price-now">4 699 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">3 883 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship">🚚 Zdarma</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>1200 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>Celokov</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: MAMU LITE + VARIO ═══ -->
+    <div class="section-label">Mamu Lite & Vario — Plastové regály</div>
+
+    <!-- 6: Lite -->
+    <div class="card">
+      <div class="card__img" style="background:#F5F5F0;">
+        <div class="card__badges"><span class="badge badge--novinka">Novinka</span></div>
+        <svg viewBox="0 0 200 220" fill="none"><rect x="35" y="10" width="8" height="200" rx="3" fill="#333"/><rect x="157" y="10" width="8" height="200" rx="3" fill="#333"/><rect x="33" y="20" width="134" height="5" rx="2" fill="#444"/><rect x="33" y="70" width="134" height="5" rx="2" fill="#444"/><rect x="33" y="120" width="134" height="5" rx="2" fill="#444"/><rect x="33" y="170" width="134" height="5" rx="2" fill="#444"/><rect x="33" y="200" width="134" height="5" rx="2" fill="#444"/><rect x="37" y="16" width="126" height="7" rx="2" fill="#555" opacity="0.3"/><rect x="37" y="66" width="126" height="7" rx="2" fill="#555" opacity="0.3"/><rect x="37" y="116" width="126" height="7" rx="2" fill="#555" opacity="0.3"/><rect x="37" y="166" width="126" height="7" rx="2" fill="#555" opacity="0.3"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#E0E0E0"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>(5)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Lite</span><span class="chip chip--lite">Plast</span></div>
+        <div class="card__dims">1760 × 800 × 400 mm</div>
+        <div class="card__price"><span class="price-now">1 119 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">925 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>150 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>Plast</div></div>
+      </div>
+    </div>
+
+    <!-- 7: Vario -->
+    <div class="card">
+      <div class="card__img" style="background:#F3F0F5;">
+        <div class="card__badges"><span class="badge badge--novinka">Novinka</span></div>
+        <svg viewBox="0 0 200 220" fill="none"><rect x="35" y="20" width="8" height="190" rx="3" fill="#333"/><rect x="157" y="20" width="8" height="190" rx="3" fill="#333"/><rect x="33" y="30" width="134" height="5" rx="2" fill="#444"/><rect x="33" y="80" width="134" height="5" rx="2" fill="#444"/><rect x="33" y="130" width="134" height="5" rx="2" fill="#444"/><rect x="33" y="180" width="134" height="5" rx="2" fill="#444"/><rect x="33" y="200" width="134" height="5" rx="2" fill="#444"/><circle cx="50" cy="215" r="8" fill="#555" stroke="#777" stroke-width="2"/><circle cx="150" cy="215" r="8" fill="#555" stroke="#777" stroke-width="2"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#E0E0E0"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#E0E0E0"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>3 z 5 (2)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Vario</span><span class="chip chip--vario">Pojazdný</span></div>
+        <div class="card__dims">920 × 750 × 375 mm</div>
+        <div class="card__price"><span class="price-now">1 519 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">1 255 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>3 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>120 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="14" r="4"/><path d="M10 2v8"/></svg>Kolieska</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION: SPECIALTY ═══ -->
+    <div class="section-label">Špeciality — Wood, Corner, Víno</div>
+
+    <!-- 8: Wood -->
+    <div class="card">
+      <div class="card__img" style="background:#FAF6F0;">
+        <svg viewBox="0 0 200 220" fill="none"><rect x="35" y="10" width="6" height="200" rx="1" fill="#A1887F"/><rect x="159" y="10" width="6" height="200" rx="1" fill="#A1887F"/><rect x="33" y="20" width="134" height="5" rx="1" fill="#BCAAA4"/><rect x="33" y="80" width="134" height="5" rx="1" fill="#BCAAA4"/><rect x="33" y="140" width="134" height="5" rx="1" fill="#BCAAA4"/><rect x="33" y="200" width="134" height="5" rx="1" fill="#BCAAA4"/><rect x="37" y="16" width="126" height="7" rx="1" fill="#D7CCC8" opacity="0.6"/><rect x="37" y="76" width="126" height="7" rx="1" fill="#D7CCC8" opacity="0.6"/><rect x="37" y="136" width="126" height="7" rx="1" fill="#D7CCC8" opacity="0.6"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#E0E0E0"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>(4)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Wood</span><span class="chip chip--wood">Borovica</span></div>
+        <div class="card__dims">1500 × 800 × 380 mm</div>
+        <div class="card__price"><span class="price-now">1 119 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">925 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem 5 ks</span><span class="sep">·</span><span class="ship--muted">🚚 od 119 Kč</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>4 police</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>200 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5z"/></svg>Drevo</div></div>
+      </div>
+    </div>
+
+    <!-- 9: Corner -->
+    <div class="card">
+      <div class="card__img" style="background:#F8F7F5;">
+        <div class="card__badges"><span class="badge badge--overena">Ověřená kvalita</span></div>
+        <svg viewBox="0 0 200 220" fill="none"><rect x="30" y="10" width="4" height="200" rx="1" fill="#A0A0A0"/><rect x="130" y="10" width="4" height="200" rx="1" fill="#A0A0A0"/><rect x="170" y="60" width="4" height="150" rx="1" fill="#A0A0A0"/><rect x="28" y="20" width="108" height="4" rx="1" fill="#B0B0B0"/><rect x="128" y="70" width="48" height="4" rx="1" fill="#B0B0B0"/><rect x="28" y="70" width="108" height="4" rx="1" fill="#B0B0B0"/><rect x="28" y="120" width="108" height="4" rx="1" fill="#B0B0B0"/><rect x="128" y="120" width="48" height="4" rx="1" fill="#B0B0B0"/><rect x="28" y="170" width="108" height="4" rx="1" fill="#B0B0B0"/><rect x="128" y="170" width="48" height="4" rx="1" fill="#B0B0B0"/><rect x="28" y="200" width="108" height="4" rx="1" fill="#B0B0B0"/><rect x="128" y="200" width="48" height="4" rx="1" fill="#B0B0B0"/></svg>
+      </div>
+      <div class="card__body">
+        <div class="card__rating"><div class="stars"><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg><svg viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.51.91-5.32L2.27 6.69l5.34-.78L10 1z"/></svg></div><span>(7)</span></div>
+        <div class="card__name-row"><span class="card__brand">Mamu Corner</span><span class="chip chip--corner">Rohový</span></div>
+        <div class="card__dims">1800 × 700 × 400 × 425 mm</div>
+        <div class="card__price"><span class="price-now">1 494 Kč</span><span class="price-unit">/ ks</span></div>
+        <div class="price-vat">1 235 Kč bez DPH</div>
+        <div class="card__cart"><div class="qty"><button>−</button><div>1</div><button>+</button></div><button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Do košíka</button></div>
+        <div class="card__avail"><span class="stock"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>Skladem</span><span class="sep">·</span><span class="ship--muted">🚚 od 89 Kč</span></div>
+        <div class="card__specs"><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2H3V4zM3 8h14v2H3V8zM3 12h14v2H3v-2zM3 16h14v1a1 1 0 01-1 1H4a1 1 0 01-1-1v-1z"/></svg>5 políc</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0114 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477l-2.763 1.105 1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 016 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.789l1.599.799L10 4.323V3a1 1 0 011-1z"/></svg>875 kg</div><div class="spec"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>MDF</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <h3>Chip farby podľa rady</h3>
+    <div class="legend-grid">
+      <div class="lg-item"><span class="chip chip--zink">Zink</span> Zinkovaný povrch (strieborný)</div>
+      <div class="lg-item"><span class="chip chip--lak">Lak</span> Lakovaný povrch (čierny)</div>
+      <div class="lg-item"><span class="chip chip--steel">Celokov</span> Celokovové police (nie MDF)</div>
+      <div class="lg-item"><span class="chip chip--heavy">2000 kg</span> Heavy nosnosť (modro-oranžový)</div>
+      <div class="lg-item"><span class="chip chip--heavypro">1200 kg</span> Heavy Pro nosnosť (čierny)</div>
+      <div class="lg-item"><span class="chip chip--lite">Plast</span> Plastový regál</div>
+      <div class="lg-item"><span class="chip chip--vario">Pojazdný</span> S kolieskami</div>
+      <div class="lg-item"><span class="chip chip--wood">Borovica</span> Drevený regál</div>
+      <div class="lg-item"><span class="chip chip--corner">Rohový</span> L-tvar do rohu</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
